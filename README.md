@@ -41,6 +41,28 @@ This repo focuses on the **Arduino ecosystem** but workflows work for any chipse
 
 Additional platforms may be added over time.
 
+## Relationship to ExecuTorch
+
+This repository does not modify or replace ExecuTorch.
+
+Instead it provides:
+
+- setup scripts
+- platform integration
+- experimental workflows
+
+for running ExecuTorch on Arduino platforms powered by Qualcomm Dragonwing.
+
+All core functionality comes from the official ExecuTorch project and this repository uses the official ExecuTorch project as a submodule:
+
+- ExecuTorch: https://github.com/pytorch/executorch
+
+Initialize submodules after cloning:
+
+```bash
+git submodule update --init --recursive
+```
+
 ## Branches
 
 **main**: Primary development branch. Contributors should develop submissions based on this branch, and submit pull requests to this branch.
