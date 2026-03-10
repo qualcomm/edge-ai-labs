@@ -8,6 +8,16 @@ The goal is to **unblock experimentation** while tooling and workflows continue 
 
 ---
 
+## Clone the Repository
+
+This repository includes ExecuTorch as a submodule.
+
+Clone the repository with submodules:
+
+```bash
+git clone --recurse-submodules https://github.com/qualcomm/arduino-edge-ai-labs.git
+```
+
 ## Disclaimer
 
 This repository is **experimental**.
@@ -57,7 +67,7 @@ All core functionality comes from the official ExecuTorch project and this repos
 
 - ExecuTorch: https://github.com/pytorch/executorch
 
-Initialize submodules after cloning:
+Initialize submodules after cloning (only if you didn't do recurse submodules during clone):
 
 ```bash
 git submodule update --init --recursive
