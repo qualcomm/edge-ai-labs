@@ -17,6 +17,9 @@ This repository is **experimental**.
 
 This repo exists to **enable developers today** while improvements are pushed upstream to projects like ExecuTorch.
 
+Official ExecuTorch Repository:
+https://github.com/pytorch/executorch
+
 ## What You Can Do Here
 
 This repository enables experimentation with:
@@ -30,16 +33,13 @@ This repository enables experimentation with:
 
 ## Target Platforms
 
-This repo focuses on **Arduino ecosystem** but workflows work for any chipset under Dragonwing Family, including:
+This repo focuses on the **Arduino ecosystem** but workflows work for any chipset under Dragonwing Family, including:
 - Arduino UNO Q
 - Arduino VENTUNO Q
 - IQ8
 - IQ9
 
 Additional platforms may be added over time.
-
-Official ExecuTorch Repository:
-https://github.com/pytorch/executorch
 
 ## Branches
 
@@ -54,7 +54,6 @@ How to develop new features/fixes for the software. Maybe different than "usage"
 How to contact maintainers. E.g. GitHub Issues, GitHub Discussions could be indicated for many cases. However a mail list or list of Maintainer e-mails could be shared for other types of discussions. E.g.
 
 * [Report an Issue on GitHub](../../issues)
-* [Open a Discussion on GitHub](../../discussions)
 
 ## License
 
