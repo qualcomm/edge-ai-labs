@@ -1,32 +1,49 @@
-**After repository creation:**
-- [ ] Update this `README.md`. Update the Project Name, description, and all sections. Remove this checklist.
-- [ ] If required, update `LICENSE.txt` and the License section with your project's approved license
-- [ ] Search this repo for "REPLACE-ME" and update all instances accordingly
-- [ ] Update `CONTRIBUTING.md` as needed
-- [ ] Review the workflows in `.github/workflows`, updating as needed. See https://docs.github.com/en/actions for information on what these files do and how they work.
-- [ ] Review and update the suggested Issue and PR templates as needed in `.github/ISSUE_TEMPLATE` and `.github/PULL_REQUEST_TEMPLATE`
+# Arduino Edge AI Labs
 
-# Project Name
+Experimental playground for running Edge AI on Arduino platforms powered by Qualcomm Dragonwing using ExecuTorch and QAIRT
 
-*\<update with your project name and a short description\>*
+This repository provides early workflows, examples, and setup guides for developers interested in running modern AI workloads directly on-device
 
-Project that does ... implemented in ... runs on Qualcomm® *\<processor\>*
+The goal is to **unblock experimentation** while tooling and workflows continue to mature upstream
+
+---
+
+## Disclaimer
+
+This repository is **experimental**.
+- Setup may require additional manual steps
+- APIs and workflows may change
+- Instructions may differ from official upstream documentation
+
+This repo exists to **enable developers today** while improvements are pushed upstream to projects like ExecuTorch.
+
+## What You Can Do Here
+
+This repository enables experimentation with:
+
+- Edge AI inference on Qualcomm Dragonwing platforms
+- ExecuTorch workflows
+- QAIRT (Qualcomm AI Runtime)
+- Vision models
+- LLMs and VLMs
+- On-device robotics and spatial reasoning experiments
+
+## Target Platforms
+
+This repo focuses on **Arduino ecosystem** but workflows work for any chipset under Dragonwing Family, including:
+- Arduino UNO Q
+- Arduino VENTUNO Q
+- IQ8
+- IQ9
+
+Additional platforms may be added over time.
+
+Official ExecuTorch Repository:
+https://github.com/pytorch/executorch
 
 ## Branches
 
 **main**: Primary development branch. Contributors should develop submissions based on this branch, and submit pull requests to this branch.
-
-## Requirements
-
-List requirements to run the project, how to install them, instructions to use docker container, etc...
-
-## Installation Instructions
-
-How to install the software itself.
-
-## Usage
-
-Describe how to use the project.
 
 ## Development
 
@@ -38,10 +55,7 @@ How to contact maintainers. E.g. GitHub Issues, GitHub Discussions could be indi
 
 * [Report an Issue on GitHub](../../issues)
 * [Open a Discussion on GitHub](../../discussions)
-* [E-mail us](mailto:REPLACE-ME@qti.qualcomm.com) for general questions
 
 ## License
 
-*\<update with your project name and license\>*
-
-*\<REPLACE-ME\>* is licensed under the [BSD-3-clause License](https://spdx.org/licenses/BSD-3-Clause.html). See [LICENSE.txt](LICENSE.txt) for the full license text.
+*arduino-edge-ai-labs* is licensed under the [BSD-3-clause License](https://spdx.org/licenses/BSD-3-Clause.html). See [LICENSE.txt](LICENSE.txt) for the full license text.
