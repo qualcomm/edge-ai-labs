@@ -40,6 +40,7 @@ This repository enables experimentation with:
 - Vision models
 - LLMs and VLMs
 - On-device robotics and spatial reasoning experiments
+- Remote Procedure call (RPC) workflows outside of the Arduino App Lab environment
 
 ## Target Platforms
 
