@@ -1,10 +1,8 @@
-# Arduino Edge AI Labs
+# Edge AI Labs
 
-Experimental playground for running Edge AI on Arduino platforms powered by Qualcomm Dragonwing using ExecuTorch and QAIRT
+Experimental playground for running Edge AI on platforms powered by Qualcomm Chipsets
 
 This repository provides early workflows, examples, and setup guides for developers interested in running modern AI workloads directly on-device
-
-The goal is to **unblock experimentation** while tooling and workflows continue to mature upstream
 
 ---
 
@@ -15,7 +13,7 @@ This repository includes ExecuTorch as a submodule.
 Clone the repository with submodules:
 
 ```bash
-git clone --recurse-submodules https://github.com/qualcomm/arduino-edge-ai-labs.git
+git clone --recurse-submodules https://github.com/qualcomm/edge-ai-labs.git
 ```
 
 ## Disclaimer
@@ -25,16 +23,13 @@ This repository is **experimental**.
 - APIs and workflows may change
 - Instructions may differ from official upstream documentation
 
-This repo exists to **enable developers today** while improvements are pushed upstream to projects like ExecuTorch.
-
-Official ExecuTorch Repository:
-https://github.com/pytorch/executorch
+This repo exists to **enable developers today** while improvements are pushed upstream to projects.
 
 ## What You Can Do Here
 
 This repository enables experimentation with:
 
-- Edge AI inference on Qualcomm Dragonwing platforms
+- Edge AI inference on Qualcomm Dragonwing and Snapdragon platforms
 - ExecuTorch workflows
 - QAIRT (Qualcomm AI Runtime)
 - Vision models
@@ -47,28 +42,9 @@ This repository enables experimentation with:
 This repo focuses on the **Arduino ecosystem** but workflows work for any chipset under Dragonwing Family, including:
 - Arduino UNO Q
 - Arduino VENTUNO Q
-- IQ8
-- IQ9
+- Snapdragon X Elite
 
 Additional platforms may be added over time.
-
-## Relationship to ExecuTorch
-
-This repository does not modify or replace ExecuTorch.
-
-Instead it provides:
-
-- setup scripts
-- platform integration
-- experimental workflows
-
-for running ExecuTorch on Arduino platforms powered by Qualcomm Dragonwing.
-
-All core functionality comes from the official ExecuTorch project and this repository uses the official ExecuTorch project as a submodule:
-
-- ExecuTorch: https://github.com/pytorch/executorch
-
-Initialize submodules after cloning (only if you didn't do recurse submodules during clone):
 
 ```bash
 git submodule update --init --recursive
@@ -90,4 +66,4 @@ How to contact maintainers. E.g. GitHub Issues, GitHub Discussions could be indi
 
 ## License
 
-*arduino-edge-ai-labs* is licensed under the [BSD-3-clause License](https://spdx.org/licenses/BSD-3-Clause.html). See [LICENSE.txt](LICENSE.txt) for the full license text.
+*edge-ai-labs* is licensed under the [BSD-3-clause License](https://spdx.org/licenses/BSD-3-Clause.html). See [LICENSE.txt](LICENSE.txt) for the full license text.
