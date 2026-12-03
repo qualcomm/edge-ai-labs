@@ -15,6 +15,9 @@ Clone the repository with submodules:
 ```bash
 git clone --recurse-submodules https://github.com/qualcomm/edge-ai-labs.git
 ```
+```bash
+git submodule update --init --recursive
+```
 
 ## Disclaimer
 
@@ -39,30 +42,27 @@ This repository enables experimentation with:
 
 ## Target Platforms
 
-This repo focuses on the **Arduino ecosystem** but workflows work for any chipset under Dragonwing Family, including:
+This repository provides workflows targeting Qualcomm platforms, including:
 - Arduino UNO Q
 - Arduino VENTUNO Q
 - Snapdragon X Elite
 
 Additional platforms may be added over time.
 
-```bash
-git submodule update --init --recursive
-```
+## Contributing
 
-## Branches
+Contributions to Edge AI Labs are welcome, including new model deployment recipes, backend integrations, platform support, and optimization techniques.
 
-**main**: Primary development branch. Contributors should develop submissions based on this branch, and submit pull requests to this branch.
+Developers should follow the existing repository structure
 
-## Development
-
-How to develop new features/fixes for the software. Maybe different than "usage". Also provide details on how to contribute via a [CONTRIBUTING.md file](CONTRIBUTING.md).
+See [CONTRIBUTING.md file](CONTRIBUTING.md) for contribution guidelines
 
 ## Getting in Contact
 
-How to contact maintainers. E.g. GitHub Issues, GitHub Discussions could be indicated for many cases. However a mail list or list of Maintainer e-mails could be shared for other types of discussions. E.g.
+For questions, feature requests, bug reports, or techincal discussions, use the following channels:
 
-* [Report an Issue on GitHub](../../issues)
+* [GitHub Issues](../../issues)
+* [Qualcomm Developer Discord](https://discord.gg/wDEFuYDKtu)
 
 ## License
 
