@@ -1,6 +1,6 @@
 # Edge AI Labs
 
-Experimental playground for running Edge AI on platforms powered by Qualcomm Chipsets
+Experimental playground for running Edge AI on platforms powered by Qualcomm chipsets
 
 This repository provides early workflows, examples, and setup guides for developers interested in running modern AI workloads directly on-device
 
@@ -38,7 +38,7 @@ This repository enables experimentation with:
 - Vision models
 - LLMs and VLMs
 - On-device robotics and spatial reasoning experiments
-- Remote Procedure call (RPC) workflows outside of the Arduino App Lab environment
+- Remote Procedure Call (RPC) workflows outside of the Arduino App Lab environment
 
 ## Target Platforms
 
@@ -53,13 +53,13 @@ Additional platforms may be added over time.
 
 Contributions to Edge AI Labs are welcome, including new model deployment recipes, backend integrations, platform support, and optimization techniques.
 
-Developers should follow the existing repository structure
+Developers should follow the existing repository structure.
 
-See [CONTRIBUTING.md file](CONTRIBUTING.md) for contribution guidelines
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
 ## Getting in Contact
 
-For questions, feature requests, bug reports, or techincal discussions, use the following channels:
+For questions, feature requests, bug reports, or technical discussions, use the following channels:
 
 * [GitHub Issues](../../issues)
 * [Qualcomm Developer Discord](https://discord.gg/wDEFuYDKtu)
