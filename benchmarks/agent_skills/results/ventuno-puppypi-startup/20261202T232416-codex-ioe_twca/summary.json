@@ -1,0 +1,62 @@
+[
+  {
+    "accounting_complete": true,
+    "agent": "codex",
+    "attempts": 1,
+    "comparable": true,
+    "condition": "A",
+    "context_fingerprints": [
+      "74c154a89baa20cea0778bb71d64b68567cb997f2fb04d5fbe4a348a71adac9f"
+    ],
+    "mean_tokens_per_attempt": 103854.0,
+    "mean_tokens_per_attempt_reduction_vs_A_pct": 0.0,
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "snapshot_hash": "fd478f0658080d2837d524a622a8c2d9a6d561fe814888ba22e51ed533d8403b",
+    "success_rate": 0.0,
+    "successes": 0,
+    "tokens_per_success": null,
+    "tokens_per_success_reduction_vs_A_pct": null,
+    "total_tokens": 103854
+  },
+  {
+    "accounting_complete": true,
+    "agent": "codex",
+    "attempts": 1,
+    "comparable": true,
+    "condition": "C",
+    "context_fingerprints": [
+      "74c154a89baa20cea0778bb71d64b68567cb997f2fb04d5fbe4a348a71adac9f"
+    ],
+    "mean_tokens_per_attempt": 32341.0,
+    "mean_tokens_per_attempt_reduction_vs_A_pct": 68.8591676777014,
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "snapshot_hash": "fd478f0658080d2837d524a622a8c2d9a6d561fe814888ba22e51ed533d8403b",
+    "success_rate": 1.0,
+    "successes": 1,
+    "tokens_per_success": 32341.0,
+    "tokens_per_success_reduction_vs_A_pct": null,
+    "total_tokens": 32341
+  },
+  {
+    "accounting_complete": true,
+    "agent": "codex",
+    "attempts": 1,
+    "comparable": true,
+    "condition": "B",
+    "context_fingerprints": [
+      "74c154a89baa20cea0778bb71d64b68567cb997f2fb04d5fbe4a348a71adac9f"
+    ],
+    "mean_tokens_per_attempt": 56888.0,
+    "mean_tokens_per_attempt_reduction_vs_A_pct": 45.223101661948505,
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "snapshot_hash": "fd478f0658080d2837d524a622a8c2d9a6d561fe814888ba22e51ed533d8403b",
+    "success_rate": 1.0,
+    "successes": 1,
+    "tokens_per_success": 56888.0,
+    "tokens_per_success_reduction_vs_A_pct": null,
+    "total_tokens": 56888
+  }
+]

@@ -1,0 +1,14 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the conditions in LICENSE.txt are met
+
+# Describe what the camera sees right now: InternVL3-2B on the detector's
+# latest frame (object_detector, /object_detector/describe). Each call is an
+# independent inference -- no conversation history.
+string prompt          # empty = the detector's vlm_prompt param
+---
+bool success
+string message
+string description
+float32 latency_sec    # request received -> answer complete

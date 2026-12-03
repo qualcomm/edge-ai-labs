@@ -1,0 +1,38 @@
+{
+  "license_notice": "Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.\nSPDX-License-Identifier: BSD-3-Clause\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the conditions in LICENSE.txt are met",
+  "conditions": {
+    "A": "No skill",
+    "B": "Automatic skill discovery",
+    "C": "Explicit skill invocation"
+  },
+  "date": "2026-12-02",
+  "environment": {
+    "agent": "codex",
+    "architecture": "arm64",
+    "cli_version": "0.173.0",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low"
+  },
+  "limitations": [
+    "Single trial per condition",
+    "Generated commands were not executed",
+    "Token reductions are measured per attempt",
+    "One or more baseline attempts failed strict procedure verification"
+  ],
+  "methodology": {
+    "hardware_execution": false,
+    "provider_cache_controlled": false,
+    "trials_per_condition": 1,
+    "verification": "Strict procedure compliance"
+  },
+  "schema_version": 1,
+  "skill": {
+    "name": "ventuno-puppypi-startup",
+    "path": ".agents/skills/ventuno-puppypi-startup/SKILL.md"
+  },
+  "task": {
+    "description": "Generate a valid sequence of environment setup, ROS 2 build, startup, and detector verification commands without executing them.",
+    "name": "Offline PuppyPi setup and startup rehearsal",
+    "platform": "Arduino VENTUNO Q"
+  }
+}

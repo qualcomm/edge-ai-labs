@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>puppypi_driver</name>
+  <version>0.0.0</version>
+  <description>ROS 2 driver for the Hiwonder PuppyPi Pro: maps Twist to puppy_control/Velocity and sends it to the Pi's ROS 1 stack over rosbridge (roslibpy, pip-installed in the repo .venv)</description>
+  <maintainer email="d.johnson1612@icloud.com">arduino</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_srvs</depend>
+
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>object_detector</exec_depend>
+  <exec_depend>robot_controller</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

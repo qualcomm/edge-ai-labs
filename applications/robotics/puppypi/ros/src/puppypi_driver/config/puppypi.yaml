@@ -1,0 +1,132 @@
+# PuppyPi settings, loaded by follow.launch.py (or `ros2 run ... --params-file`).
+#
+# Changed Wi-Fi? Update rosbridge_host and object_detector.camera_source
+# below (both hold the Pi's address). No rebuild needed: the build
+# symlinks this file into install/, so edits here take effect on next launch.
+# Shell commands in puppypi/README.md read the Pi's address from here too.
+
+puppypi_driver:
+  ros__parameters:
+    # Pi 5 on the PuppyPi (rosbridge_websocket in docker `puppypi_ros2`, started by pi/use_ros2.sh)
+    rosbridge_host:  192.168.1.191 #10.42.0.1 #10.103.6.112 #"192.168.1.191" #-Home Network #192.168.8.104 portable wifi
+    rosbridge_port: 9090
+    rosbridge_max_reconnect_delay_sec: 5.0
+
+    # Twist -> puppy_control_msgs/Velocity mapping (Hiwonder caps: 35 cm/s, 0.89 rad/s)
+    linear_scale_cm_s: 16.0
+    max_linear_cm_s: 25.0
+    angular_scale_rad_s: 1.0
+    max_yaw_rate: 0.7
+    deadband: 0.01
+    # Run once rosbridge first connects: go_home puts the gait engine in its
+    # walking pose (the stand action group does not). "" = do nothing.
+    startup_command: "go_home"
+
+    # Safety
+    heartbeat_hz: 10.0
+    cmd_timeout_sec: 0.5
+
+    # Discrete commands: /puppypi_control/<command> services (see README "PuppyPi control API")
+    control_namespace: "/puppypi_control"
+    action_timeout_sec: 35.0
+
+object_detector:
+  ros__parameters:
+    # The PuppyPi's head camera: usb_cam + web_video_server on the Pi
+    # (pi/ventuno_puppy.launch.py), MJPEG over HTTP. Same address as
+    # rosbridge_host. Open it in a browser to check the picture.
+    camera_source: "http://192.168.1.191:8080/stream?topic=/image_raw&type=mjpeg&quality=80"
+    # No new frame for this long (Wi-Fi drop, Pi stack down) -> stop
+    # publishing detections, so the controller watchdog stops the dog.
+    max_frame_age_sec: 0.5
+
+    # Run Depth-Anything-V2 next to RF-DETR and publish /detections/target_depth
+    # (person/scene inverse-depth ratio, >1 = nearer than the scene). Logged
+    # only for now; arrival still uses area.
+    depth_enabled: true
+
+    # InternVL3-2B scene description on /object_detector/describe, loaded at
+    # startup next to RF-DETR and depth (+~2.8 s startup, ~1.6 GB RAM). While
+    # a describe runs (~2.5 s for the default prompt) RF-DETR and depth pause,
+    # detections go silent, and the dog stops.
+    vlm_enabled: true
+    vlm_prompt: "Describe the environment in two sentences."
+    vlm_pause_perception: true
+
+robot_controller:
+  ros__parameters:
+    # Mode the robot starts in. object_follow = follows as soon as it launches.
+    # Set to idle once MCP is plugged in: the robot waits for an LLM tool call
+    # (/robot_controller/switch_mode). Modes: idle, object_follow.
+    default_mode: object_follow
+
+    # linear.x 1.0 -> 16 cm/s through linear_scale_cm_s
+    object_follow.forward_linear_x: 1.0
+
+    # Turning. Detections arrive ~2/s (RF-DETR medium, ~0.5 s each), so a
+    # fixed turn held until the next one overshoots. Instead each detection
+    # gives one proportional turn pulse, then the dog stops and looks.
+    # Tuning: under-turns -> raise turn_gain or turn_hold_sec; still swings
+    # past -> lower them or raise turn_settle_sec. Too slow overall -> try
+    # object_detector model: nano (~0.27 s per inference).
+    # Centered band: inside it the dog walks forward.
+    object_follow.left_threshold: 0.35
+    object_follow.right_threshold: 0.65
+    # angular.z = turn_gain * (0.5 - target_x), capped at turn_angular_z
+    # (= max_yaw_rate above). 0.3 off center -> 0.7 rad/s.
+    object_follow.turn_gain: 2.5
+    object_follow.turn_angular_z: 0.7
+    # Turn for this long per detection (~16 deg at 0.7 rad/s), then stop...
+    object_follow.turn_hold_sec: 0.4
+    # ...and ignore detections for this long: ~one inference plus frame
+    # latency, so the next one is from a frame taken after the turn.
+    object_follow.turn_settle_sec: 0.6
+    # Stop and sit once the person's box covers this fraction of the frame
+    # for arrive_frames detections in a row (~0.5 s apart). 0.0 disables.
+    # Calibrated 2026-10-05 for the head camera (dog standing, merged leg
+    # boxes, merge_gap 0.05), target ~30 cm from the dog's nose:
+    #   50 cm facing 0.24-0.25 | 30 cm sideways 0.54 | 30 cm facing 0.69
+    # Recalibrate (README "Calibrate the stop distance") if the camera,
+    # merge_gap or pose changes.
+    object_follow.arrive_area_fraction: 0.42
+    object_follow.arrive_frames: 2
+    object_follow.arrival_service: "/puppypi_control/sit"
+    # After sitting, stand up and follow again once the person has been out of
+    # frame this long. 0.0 = stay sitting. Sitting tilts the head camera and
+    # often loses the person for ~1 s; 3 s keeps the dog seated through that.
+    object_follow.resume_after_sec: 3.0
+    object_follow.resume_service: "/puppypi_control/go_home"
+
+    # Timed motions for the MCP turn/walk tools: /robot_controller/turn
+    # (degrees, + = left) and /robot_controller/walk (seconds), idle mode only.
+    # Both stop early on the arrival criterion above (a person within
+    # arrive_area_fraction for arrive_frames detections), and on any mode switch.
+    turn.angular_z: 0.7
+    # Measured yaw rate at turn.angular_z; turns are open loop, so this is the
+    # calibration. 40.0 = nominal 0.7 rad/s, uncalibrated. Calibrate: turn 360,
+    # measure the real angle, set 360 * 40.0 / measured (README "Calibrate the
+    # turn rate"). Redo it if turn.angular_z, angular_scale_rad_s, the floor or
+    # the gait changes.
+    turn.yaw_deg_per_sec: 40.0
+    turn.max_degrees: 360.0
+    # linear.x 1.0 -> 16 cm/s, same as following
+    walk.linear_x: 1.0
+    walk.max_seconds: 10.0
+    # Forward walks only (backward walks, turns and following ignore these):
+    # stop, or refuse to start, when something is in front of the dog for
+    # obstacle_frames detections in a row (~0.5 s apart). Two signals:
+    #   obstacle_area_fraction: any RF-DETR object (any class) overlapping the
+    #     middle half of the frame covers this fraction of it. Starting point =
+    #     the person arrive value above.
+    #   obstacle_depth_ratio: the center of the Depth Anything map is this much
+    #     nearer than the whole scene (needs object_detector depth_enabled).
+    #     Starting guess; tune it with the debug stream's "center depth" readout.
+    # Neither sees everything: RF-DETR only knows COCO classes, and a wall that
+    # fills the frame reads about 1.0 on the relative depth ratio.
+    # perception_timeout_sec: no detections this long (detector down, camera
+    # stale) -> stop the walk / refuse to start. 0.0 disables any of these.
+    walk.obstacle_area_fraction: 0.42
+    walk.obstacle_depth_ratio: 1.6
+    walk.obstacle_frames: 2
+    walk.perception_timeout_sec: 1.5
+    timed_motion.command_rate_hz: 10.0

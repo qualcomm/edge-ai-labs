@@ -1,0 +1,13 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the conditions in LICENSE.txt are met
+
+# Turn in place by an angle, open loop: the controller publishes a fixed
+# angular.z on /cmd_vel for |degrees| / turn.yaw_deg_per_sec seconds.
+# REP-103 sign: positive = left (counter-clockwise), negative = right.
+float32 degrees
+---
+bool success
+string message
+float32 duration_sec   # how long the Twist was actually published

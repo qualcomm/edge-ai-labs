@@ -1,0 +1,24 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the conditions in LICENSE.txt are met
+
+# Shared Python dependencies for the repository-root .venv, used by the RF-DETR
+# runtime (ventuno_inference), the ROS nodes, and platforms/executorch/examples.
+#
+# Create the venv with --system-site-packages (ROS 2's rclpy comes from the
+# system), then install torch and torchvision FIRST from the CPU-only index,
+# then this file, then the editable inference package. From the repo root:
+#
+#   python3 -m venv --system-site-packages .venv
+#   .venv/bin/pip install torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cpu
+#   .venv/bin/pip install -r platforms/ventuno_q/setup/requirements.txt
+#   .venv/bin/pip install -e platforms/ventuno_q/runtime
+#
+# A plain `pip install torch` on this board's aarch64 pulls ~3.7GB of unused
+# NVIDIA CUDA packages (no GPU on this board). torchvision is required by
+# RfDetrImageProcessor. msgpack comes in through the ventuno-bridge package.
+opencv-python==5.0.0.93
+transformers==5.15.0
+numpy==2.5.2
+pillow==12.3.0
