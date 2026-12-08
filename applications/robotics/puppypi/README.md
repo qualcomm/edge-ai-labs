@@ -83,6 +83,20 @@ Wait for:
 [puppypi_driver]: rosbridge 192.168.1.191:9090 connected
 ```
 
+**Optional — stream object detection and depth**
+
+In a separate terminal with the same startup environment, run:
+
+```bash
+ros2 run object_detector object_detector --ros-args \
+    --params-file applications/robotics/puppypi/ros/src/puppypi_driver/config/puppypi.yaml \
+    -p debug_stream_port:=8090
+```
+
+Open `http://<ventuno-ip>:8090/` to see RF-DETR detections and the Depth Anything map.
+Use your Ventuno's IP address. If port `8090` is in use, choose a free port on
+the Ventuno and use the same port in the command and browser URL.
+
 **Terminal 2 — move the dog**
 
 Put it in a walking-ready pose first:
