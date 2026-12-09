@@ -1,0 +1,22 @@
+{
+  "name": "gemma4-e2b",
+  "host_exe": "C:/path/to/x-elite-playground/executorch/qnn_llm_host.exe",
+  "pte": "C:/path/to/x-elite-playground/executorch/models/gemma4_e2b_sc8380xp_ctxt_4000_ar_l-128/gemma4_e2b_sc8380xp_ctxt_4000-001.pte",
+  "tokenizer": "C:/path/to/x-elite-playground/executorch/models/gemma4_e2b_sc8380xp_ctxt_4000_ar_l-128/tokenizer.json",
+  "decoder_model_version": "gemma4",
+  "context_len": 4000,
+  "ar_len": 128,
+  "budget_margin": 256,
+  "turn_reserve": 1024,
+  "end_markers": ["<turn|>"],
+  "pipe_name": "robot-gemma4",
+  "start_timeout": 120,
+  "env": {
+    "QNN_SDK_ROOT": "C:/Qualcomm/AIStack/QAIRT/2.46.0.260424",
+    "ADSP_LIBRARY_PATH": "${QNN_SDK_ROOT}/lib/hexagon-v73/unsigned",
+    "PATH+": [
+      "C:/path/to/executorch/build-arm64-windows/backends/qualcomm/RelWithDebInfo",
+      "${QNN_SDK_ROOT}/lib/aarch64-windows-msvc"
+    ]
+  }
+}

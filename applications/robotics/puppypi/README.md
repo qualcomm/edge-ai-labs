@@ -13,7 +13,7 @@ Hiwonder ships but leaves switched off at boot.
 
 Run the driver and send one command to watch the dog walk.
 
-> First time on this Ventuno? Do [First-time setup](#first-time-setup) once, then come back.
+> First time on this Ventuno? Do [shared ROS workspace setup](../../../common/ros/README.md) once, then come back.
 > The PuppyPi must be powered on and on the same Wi-Fi as the Ventuno, and the
 > dog on a clear floor.
 

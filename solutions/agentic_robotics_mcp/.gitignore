@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.runtime/
+logs/*
+# Model profiles hold machine-specific paths; only the examples are shared.
+!/deploy/models/
+/deploy/models/*.json
+!deploy/models/*.example.json
+
