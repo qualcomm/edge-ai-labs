@@ -1,10 +1,9 @@
 # ExecuTorch runners (platforms/executorch)
 
 Prebuilt aarch64 runner binaries + their `.cpp` sources, built against
-`~/git/executorch/build-x86/` (QNN backend, QAIRT 2.46). Each
-`.cpp` is either upstream or a small patch of upstream — diff against the
-same-named file under `~/git/executorch/examples/qualcomm/oss_scripts/llama/`
-if upstream moves.
+`build-x86/` in the ExecuTorch checkout (QNN backend, QAIRT 2.46). To compare
+upstream-derived sources, look for matching files under
+`examples/qualcomm/oss_scripts/llama/` in your ExecuTorch checkout.
 
 | Binary | What | Source |
 |---|---|---|

@@ -13,14 +13,10 @@ Desktop client → SSH tunnel → Ventuno MCP server → ROS 2 services → Pupp
 The desktop reaches the board's MCP endpoint at `http://127.0.0.1:8000/mcp`
 through an SSH tunnel.
 
-For hardware setup and direct ROS 2 operation, see the
-[PuppyPi Pro setup and operation guide](../../applications/robotics/puppypi/README.md).
-
 | Task | Start here |
 | --- | --- |
-| Run the desktop client | [Linux or WSL](docs/setup/wsl-x86_64.md) or [Windows ARM64](docs/setup/x-elite-arm64.md) |
+| Set up or operate the PuppyPi directly | [PuppyPi quick start](../../applications/robotics/puppypi/README.md#quick-start) and [direct ROS 2 commands](../../applications/robotics/puppypi/README.md#run) |
 | Prepare the VENTUNO Q through detector readiness | [PuppyPi board startup skill](../../.agents/skills/agentic-robotics-mcp/SKILL.md) |
-| Inspect available robot tools and their results | [MCP tool contract](docs/mcp/tool-contract.md) |
 
 ## Quick start
 
@@ -31,23 +27,46 @@ See [Finding IP addresses](docs/operations.md#finding-ip-addresses).
 
 ### Ventuno terminal environment
 
-In each Ventuno terminal, start from the Edge AI Labs repository root and follow
-the [PuppyPi startup instructions](../../applications/robotics/puppypi/README.md#startup).
+Run these commands in every Ventuno terminal used for the runtime, MCP server,
+or ROS 2 checks.
+
+```bash
+# From the edge-ai-labs repository root
+source /opt/ros/jazzy/setup.bash
+source .venv/bin/activate
+source applications/robotics/puppypi/ros/install/setup.bash
+```
 
 ### 1. Ventuno — start the robot runtime
 
 If the Pi's IP changed, follow [Set the Pi's address](../../applications/robotics/puppypi/README.md#set-the-pis-address).
 After a Pi power cycle, follow [Switch the Pi to ROS 2](../../applications/robotics/puppypi/README.md#switch-the-pi-to-ros-2).
 
-Put the PuppyPi on a clear floor. The driver runs `go_home` at startup. If the
-bridge runtime is already running with `idle` as its default mode, reuse it.
-Otherwise, run this from the Edge AI Labs root on the Ventuno:
+Put the PuppyPi on a clear floor. The driver runs `go_home` at startup. Reuse
+an existing full runtime configured to start in `idle`. Before starting a new
+runtime or changing its stream port, stop any existing runtime and any
+standalone detector, controller, or driver nodes.
+
+From the repository root, choose one command:
 
 ```bash
+# Without the debug stream
 ./solutions/agentic_robotics_mcp/deploy/scripts/runtime_up.sh
+
+# With the debug stream on port 8090
+./solutions/agentic_robotics_mcp/deploy/scripts/runtime_up.sh --stream
+
+# With the debug stream on a custom port (9000 is an example)
+./solutions/agentic_robotics_mcp/deploy/scripts/runtime_up.sh --stream 9000
 ```
 
-Wait for `rosbridge <pi-ip>:9090 connected` in the driver log.
+Wait for `Object detector started`, `Mode manager started in 'idle' mode`, and
+`rosbridge <pi-ip>:9090 connected` in the runtime logs.
+
+With streaming enabled, wait for the detector's `Debug stream on ...` message.
+Open `http://<ventuno-ip>:8090/` to view RF-DETR object detections and the Depth
+Anything depth map. If you pass `--stream <port>`, choose a free port and use
+that port in the URL.
 
 ### 2. Ventuno — start the MCP server
 
@@ -58,7 +77,7 @@ From the Edge AI Labs root, run:
 ./solutions/agentic_robotics_mcp/deploy/scripts/board_up.sh
 ```
 
-Wait for Uvicorn to report that it is listening on `127.0.0.1:8000`.
+By default, Uvicorn reports that it is listening on `127.0.0.1:8000`.
 
 ### 3. Desktop — open the tunnel and run the client
 
@@ -69,8 +88,8 @@ Wait for Uvicorn to report that it is listening on `127.0.0.1:8000`.
 
 ### Ventuno
 
-1. Set up the Ventuno environment and build the shared ROS underlay and PuppyPi
-   overlay. [Shared ROS workspace setup](../../common/ros/README.md)
+1. Set up the [Ventuno Python environment](../../platforms/ventuno_q/README.md),
+   then build the shared ROS underlay and PuppyPi overlay. [ROS workspace setup](../../common/ros/README.md)
 2. From the Edge AI Labs root on the Ventuno, install the bridge dependencies
    into the project environment.
 

@@ -19,11 +19,9 @@ Run the driver and send one command to watch the dog walk.
 
 ### Startup
 
-In every terminal:
+From the `edge-ai-labs` repository root, run these commands in each Ventuno terminal.
 
 ```bash
-cd ~/derrjohn_local/git_qualcomm/edge-ai-labs
-
 # ROS 2 Jazzy
 source /opt/ros/jazzy/setup.bash
 
@@ -38,11 +36,14 @@ source applications/robotics/puppypi/ros/install/setup.bash
 
 ### Set the Pi's address
 
-Only when the Pi's IP changes (e.g. new Wi-Fi). Edit one line in
+Only when the Pi's IP changes (e.g. new Wi-Fi). Edit two lines in
 `applications/robotics/puppypi/ros/src/puppypi_driver/config/puppypi.yaml`:
 
 ```yaml
 rosbridge_host: "192.168.1.191"
+```
+```yaml
+camera_source: "http://192.168.1.191:8080/stream?topic=/image_raw&type=mjpeg&quality=80"
 ```
 
 No rebuild needed.
