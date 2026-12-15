@@ -17,6 +17,8 @@ models/
 /benchmarks/agent_skills/results/**
 /benchmarks/agent_skills/*py
 !/benchmarks/agent_skills/results/**/
-!/benchmarks/agent_skills/results/**/summary.json
+!/benchmarks/agent_skills/results/**/benchmark_summary.json
 !/benchmarks/agent_skills/results/**/metadata.json
+!/benchmarks/agent_skills/results/**/figures/**
+!/benchmarks/agent_skills/results/**/README.md
 /applications/robotics/puppypi/migration/
