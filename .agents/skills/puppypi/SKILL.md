@@ -2,6 +2,12 @@
 name: puppypi
 description: Configure PuppyPi connectivity, build or activate its ROS 2 overlay, and verify detector-only startup without starting the driver.
 ---
+<!--
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+SPDX-License-Identifier: BSD-3-Clause
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the conditions in LICENSE.txt are met
+-->
 
 # PuppyPi ROS 2 startup
 

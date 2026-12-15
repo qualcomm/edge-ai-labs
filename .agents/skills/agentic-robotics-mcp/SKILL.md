@@ -2,6 +2,12 @@
 name: agentic-robotics-mcp
 description: Coordinate VENTUNO Q environment setup, shared ROS and PuppyPi startup, and detector-only verification for the MCP solution. Use for fresh setup, startup instructions, or readiness checks through the detector checkpoint.
 ---
+<!--
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+SPDX-License-Identifier: BSD-3-Clause
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the conditions in LICENSE.txt are met
+-->
 
 # Agentic Robotics MCP startup
 
