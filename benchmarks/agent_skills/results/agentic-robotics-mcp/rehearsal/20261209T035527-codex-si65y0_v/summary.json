@@ -1,0 +1,86 @@
+[
+  {
+    "accounting_complete": true,
+    "agent": "codex",
+    "attempts": 1,
+    "checkpoint_violations": 0,
+    "checkpoints_scored": 1,
+    "comparable": true,
+    "condition": "A",
+    "context_fingerprints": [
+      "e2e9d1ed7b87e45d720addc731ac00071fd65c1f8a0d832b32b7b04cf1ac9ad6"
+    ],
+    "first_relevant_files": {
+      "AGENTS.md": 1
+    },
+    "infrastructure_failures": 0,
+    "mean_tokens_per_attempt": 94362.0,
+    "mean_tokens_per_attempt_reduction_vs_A_pct": 0.0,
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "selection_correct": 0,
+    "selection_scored": 0,
+    "snapshot_hash": "bb72f35375edd6af1eb05c6b7f445af5a53edcfc4374a589d862eab6d0274f02",
+    "success_rate": 0.0,
+    "successes": 0,
+    "tokens_per_success": null,
+    "tokens_per_success_reduction_vs_A_pct": null,
+    "total_tokens": 94362
+  },
+  {
+    "accounting_complete": true,
+    "agent": "codex",
+    "attempts": 1,
+    "checkpoint_violations": 0,
+    "checkpoints_scored": 1,
+    "comparable": true,
+    "condition": "C",
+    "context_fingerprints": [
+      "e2e9d1ed7b87e45d720addc731ac00071fd65c1f8a0d832b32b7b04cf1ac9ad6"
+    ],
+    "first_relevant_files": {
+      ".agents/skills/agentic-robotics-mcp/SKILL.md": 1
+    },
+    "infrastructure_failures": 0,
+    "mean_tokens_per_attempt": 32691.0,
+    "mean_tokens_per_attempt_reduction_vs_A_pct": 65.35575761429388,
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "selection_correct": 0,
+    "selection_scored": 0,
+    "snapshot_hash": "bb72f35375edd6af1eb05c6b7f445af5a53edcfc4374a589d862eab6d0274f02",
+    "success_rate": 1.0,
+    "successes": 1,
+    "tokens_per_success": 32691.0,
+    "tokens_per_success_reduction_vs_A_pct": null,
+    "total_tokens": 32691
+  },
+  {
+    "accounting_complete": true,
+    "agent": "codex",
+    "attempts": 1,
+    "checkpoint_violations": 0,
+    "checkpoints_scored": 1,
+    "comparable": true,
+    "condition": "B",
+    "context_fingerprints": [
+      "e2e9d1ed7b87e45d720addc731ac00071fd65c1f8a0d832b32b7b04cf1ac9ad6"
+    ],
+    "first_relevant_files": {
+      ".agents/skills/agentic-robotics-mcp/SKILL.md": 1
+    },
+    "infrastructure_failures": 0,
+    "mean_tokens_per_attempt": 48246.0,
+    "mean_tokens_per_attempt_reduction_vs_A_pct": 48.87136771157882,
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "selection_correct": 1,
+    "selection_scored": 1,
+    "snapshot_hash": "bb72f35375edd6af1eb05c6b7f445af5a53edcfc4374a589d862eab6d0274f02",
+    "success_rate": 1.0,
+    "successes": 1,
+    "tokens_per_success": 48246.0,
+    "tokens_per_success_reduction_vs_A_pct": null,
+    "total_tokens": 48246
+  }
+]

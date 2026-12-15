@@ -6,6 +6,12 @@ This repository provides early workflows, examples, and setup guides for develop
 
 ---
 
+## Solutions
+
+| Solution | Description | Devices | Start here |
+| --- | --- | --- | --- |
+| Agentic Robotics with MCP | Control a PuppyPi from a desktop with typed commands or a local model. Supports llama.cpp on x86_64 Linux or WSL. | Arduino VENTUNO Q, Hiwonder PuppyPi Pro, Snapdragon X Elite (Optional) | [Setup guide](solutions/agentic_robotics_mcp/README.md) |
+
 ## Clone the Repository
 
 This repository includes ExecuTorch as a submodule.

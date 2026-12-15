@@ -14,8 +14,8 @@ __pycache__/
 *.log
 models/
 *.pte
-/benchmarks/agent_skills/benchmark.py
 /benchmarks/agent_skills/results/**
+/benchmarks/agent_skills/*py
 !/benchmarks/agent_skills/results/**/
 !/benchmarks/agent_skills/results/**/summary.json
 !/benchmarks/agent_skills/results/**/metadata.json

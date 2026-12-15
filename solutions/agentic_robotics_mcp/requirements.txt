@@ -1,0 +1,6 @@
+mcp==2.2.0
+# Windows ARM64 (Snapdragon X Elite): mcp pulls in cryptography, whose releases after
+# 46.0.3 ship no win_arm64 wheel, so pip falls back to a source build that needs Rust
+# and OpenSSL and fails. Drop this cap once a newer release has a win_arm64 wheel
+# (check: pip download cryptography --no-deps --only-binary=:all:).
+cryptography<=46.0.3; sys_platform == "win32" and platform_machine == "ARM64"
