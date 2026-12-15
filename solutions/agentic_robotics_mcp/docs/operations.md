@@ -120,6 +120,3 @@ Tests use fake ROS services, controlled clocks, and actual loopback HTTP MCP
 connections. They do not move hardware. See [the physical acceptance checklist](../tests/e2e_smoke.md)
 and [compatibility and validation record](../COMPATIBILITY.md).
 
-Phases 1–5 are accepted on the PuppyPi, Phase 5 (ExecuTorch on the NPU) on
-2026-10-05; the [acceptance checklist](../tests/e2e_smoke.md) has the per-phase
-records.
